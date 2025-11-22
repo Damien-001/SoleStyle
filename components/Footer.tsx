@@ -1,7 +1,15 @@
 import React from 'react';
 import { Github, Twitter, Instagram } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
 
 const Footer: React.FC = () => {
+  const navigate = useNavigate();
+
+  const handleCategoryClick = (category: string) => {
+    navigate(`/catalog?category=${category}`);
+    window.scrollTo(0, 0);
+  };
+
   return (
     <footer className="bg-surfaceHighlight border-t border-white/5 pt-16 pb-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,20 +24,28 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="font-bold mb-4 text-white">Boutique</h3>
             <ul className="space-y-2 text-gray-400">
-              <li className="hover:text-primary cursor-pointer transition-colors">Nouveautés</li>
-              <li className="hover:text-primary cursor-pointer transition-colors">Meilleures Ventes</li>
-              <li className="hover:text-primary cursor-pointer transition-colors">Sport</li>
-              <li className="hover:text-primary cursor-pointer transition-colors">Casual</li>
+              <li onClick={() => handleCategoryClick('All')} className="hover:text-primary cursor-pointer transition-colors">Nouveautés</li>
+              <li onClick={() => handleCategoryClick('All')} className="hover:text-primary cursor-pointer transition-colors">Meilleures Ventes</li>
+              <li onClick={() => handleCategoryClick('Sport')} className="hover:text-primary cursor-pointer transition-colors">Sport</li>
+              <li onClick={() => handleCategoryClick('Casual')} className="hover:text-primary cursor-pointer transition-colors">Casual</li>
             </ul>
           </div>
 
           <div>
             <h3 className="font-bold mb-4 text-white">Aide</h3>
             <ul className="space-y-2 text-gray-400">
-              <li className="hover:text-primary cursor-pointer transition-colors">FAQ</li>
-              <li className="hover:text-primary cursor-pointer transition-colors">Livraison & Retours</li>
-              <li className="hover:text-primary cursor-pointer transition-colors">Guide des Tailles</li>
-              <li className="hover:text-primary cursor-pointer transition-colors">Nous contacter</li>
+              <li>
+                <Link to="/faq" className="hover:text-primary transition-colors">FAQ</Link>
+              </li>
+              <li>
+                <Link to="/shipping" className="hover:text-primary transition-colors">Livraison & Retours</Link>
+              </li>
+              <li>
+                <Link to="/size-guide" className="hover:text-primary transition-colors">Guide des Tailles</Link>
+              </li>
+              <li>
+                <Link to="/contact" className="hover:text-primary transition-colors">Nous contacter</Link>
+              </li>
             </ul>
           </div>
         </div>

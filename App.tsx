@@ -5,6 +5,10 @@ import Home from './pages/Home';
 import Catalog from './pages/Catalog';
 import ProductDetail from './pages/ProductDetail';
 import Cart from './pages/Cart';
+import FAQ from './pages/FAQ';
+import Shipping from './pages/Shipping';
+import SizeGuide from './pages/SizeGuide';
+import Contact from './pages/Contact';
 import Footer from './components/Footer';
 import ToastContainer from './components/Toast';
 import { CartItem, Product, ToastMessage } from './types';
@@ -118,6 +122,10 @@ const App: React.FC = () => {
                 />
               } 
             />
+            <Route path="/faq" element={<FAQ />} />
+            <Route path="/shipping" element={<Shipping />} />
+            <Route path="/size-guide" element={<SizeGuide />} />
+            <Route path="/contact" element={<Contact />} />
           </Routes>
         </main>
 
