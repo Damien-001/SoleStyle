@@ -13,6 +13,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ addToCart }) => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const [product, setProduct] = useState<Product | undefined>(undefined);
+  const [activeImage, setActiveImage] = useState<string>('');
   const [selectedSize, setSelectedSize] = useState<number | null>(null);
   const [isAdding, setIsAdding] = useState(false);
 
@@ -21,6 +22,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ addToCart }) => {
       const found = getProductById(parseInt(id));
       if (found) {
         setProduct(found);
+        setActiveImage(found.image);
         setSelectedSize(null);
         window.scrollTo(0, 0);
       } else {
@@ -33,6 +35,8 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ addToCart }) => {
 
   const similarProducts = getSimilarProducts(product);
   const sizes = [38, 39, 40, 41, 42, 43, 44, 45];
+  // Use product.images if available, otherwise fallback to just the main image
+  const galleryImages = product.images && product.images.length > 0 ? product.images : [product.image];
 
   const handleAddToCart = () => {
     if (!selectedSize) return;
@@ -56,14 +60,40 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ addToCart }) => {
         </button>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
-          {/* Image Section */}
-          <div className="relative aspect-square rounded-3xl overflow-hidden bg-surfaceHighlight group animate-fade-in">
-            <img 
-              src={product.image} 
-              alt={product.name} 
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent" />
+          {/* Image Gallery Section */}
+          <div className="flex flex-col gap-4">
+            {/* Main Image */}
+            <div className="relative aspect-square rounded-3xl overflow-hidden bg-surfaceHighlight group animate-fade-in">
+              <img 
+                src={activeImage} 
+                alt={product.name} 
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent pointer-events-none" />
+            </div>
+            
+            {/* Thumbnails */}
+            {galleryImages.length > 1 && (
+              <div className="grid grid-cols-4 gap-4 animate-slide-up" style={{ animationDelay: '0.1s' }}>
+                {galleryImages.map((img, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setActiveImage(img)}
+                    className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all duration-300 ${
+                      activeImage === img 
+                        ? 'border-primary ring-2 ring-primary/30 scale-95' 
+                        : 'border-transparent hover:border-white/20 opacity-70 hover:opacity-100'
+                    }`}
+                  >
+                    <img 
+                      src={img} 
+                      alt={`${product.name} view ${index + 1}`} 
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Info Section */}
@@ -84,7 +114,12 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ addToCart }) => {
             <div className="mb-8">
               <div className="flex justify-between mb-4">
                 <span className="text-sm font-medium text-gray-300">Choisir la taille (EU)</span>
-                <span className="text-sm text-primary cursor-pointer hover:underline">Guide des tailles</span>
+                <span 
+                  onClick={() => navigate('/size-guide')}
+                  className="text-sm text-primary cursor-pointer hover:underline"
+                >
+                  Guide des tailles
+                </span>
               </div>
               <div className="grid grid-cols-4 gap-3">
                 {sizes.map((size) => (
