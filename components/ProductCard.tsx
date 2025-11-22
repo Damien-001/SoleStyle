@@ -52,7 +52,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         
         <div className="flex items-center justify-between mt-auto pt-4 border-t border-white/5">
           <span className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-            {product.price.toFixed(2)} €
+            {product.price.toLocaleString('fr-FR')} FCFA
           </span>
           <button className="bg-white/10 hover:bg-primary hover:text-white text-white p-2 rounded-full transition-all duration-300 backdrop-blur-sm">
             <Plus size={20} />

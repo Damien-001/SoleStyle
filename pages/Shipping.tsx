@@ -52,17 +52,17 @@ const Shipping: React.FC = () => {
                   <tr>
                     <td className="p-4 text-gray-300">Standard</td>
                     <td className="p-4 text-gray-400">3-5 jours ouvrables</td>
-                    <td className="p-4 text-gray-300">Gratuit dès 150€ (sinon 9.99€)</td>
+                    <td className="p-4 text-gray-300">Gratuit dès 100 000 FCFA (sinon 5 000 FCFA)</td>
                   </tr>
                   <tr>
                     <td className="p-4 text-gray-300">Express</td>
                     <td className="p-4 text-gray-400">1-2 jours ouvrables</td>
-                    <td className="p-4 text-gray-300">14.99€</td>
+                    <td className="p-4 text-gray-300">10 000 FCFA</td>
                   </tr>
                   <tr>
                     <td className="p-4 text-gray-300">Point Relais</td>
                     <td className="p-4 text-gray-400">3-6 jours ouvrables</td>
-                    <td className="p-4 text-gray-300">6.99€</td>
+                    <td className="p-4 text-gray-300">3 000 FCFA</td>
                   </tr>
                 </tbody>
               </table>

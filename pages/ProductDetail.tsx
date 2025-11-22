@@ -73,7 +73,7 @@ const ProductDetail: React.FC<ProductDetailProps> = ({ addToCart }) => {
             </div>
             <h1 className="text-4xl md:text-5xl font-display font-bold mb-4 text-white">{product.name}</h1>
             <p className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent mb-8">
-              {product.price.toFixed(2)} €
+              {product.price.toLocaleString('fr-FR')} FCFA
             </p>
 
             <p className="text-gray-400 leading-relaxed mb-8 text-lg">

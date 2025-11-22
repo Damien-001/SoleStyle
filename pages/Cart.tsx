@@ -16,7 +16,9 @@ const Cart: React.FC<CartProps> = ({ cartItems, updateQuantity, removeFromCart, 
   const [isCheckingOut, setIsCheckingOut] = useState(false);
 
   const subtotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
-  const shipping = subtotal > 150 ? 0 : 9.99;
+  const shippingThreshold = 100000;
+  const shippingCost = 5000;
+  const shipping = subtotal > shippingThreshold ? 0 : shippingCost;
   const total = subtotal + shipping;
 
   const handleCheckout = () => {
@@ -101,8 +103,8 @@ const Cart: React.FC<CartProps> = ({ cartItems, updateQuantity, removeFromCart, 
                   </div>
                 </div>
 
-                <div className="text-xl font-bold text-right min-w-[80px]">
-                  {(item.price * item.quantity).toFixed(2)} €
+                <div className="text-xl font-bold text-right min-w-[120px]">
+                  {(item.price * item.quantity).toLocaleString('fr-FR')} FCFA
                 </div>
               </div>
             ))}
@@ -116,24 +118,24 @@ const Cart: React.FC<CartProps> = ({ cartItems, updateQuantity, removeFromCart, 
               <div className="space-y-4 mb-6 text-sm">
                 <div className="flex justify-between text-gray-400">
                   <span>Sous-total</span>
-                  <span className="text-white">{subtotal.toFixed(2)} €</span>
+                  <span className="text-white">{subtotal.toLocaleString('fr-FR')} FCFA</span>
                 </div>
                 <div className="flex justify-between text-gray-400">
                   <span>Livraison</span>
                   <span className={shipping === 0 ? 'text-green-400' : 'text-white'}>
-                    {shipping === 0 ? 'Gratuite' : `${shipping.toFixed(2)} €`}
+                    {shipping === 0 ? 'Gratuite' : `${shipping.toLocaleString('fr-FR')} FCFA`}
                   </span>
                 </div>
                 {shipping > 0 && (
                   <div className="text-xs text-gray-500 italic">
-                    Livraison offerte dès 150€ d'achat
+                    Livraison offerte dès {shippingThreshold.toLocaleString('fr-FR')} FCFA d'achat
                   </div>
                 )}
                 <div className="h-px bg-white/10 my-4" />
                 <div className="flex justify-between text-lg font-bold">
                   <span>Total</span>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-                    {total.toFixed(2)} €
+                    {total.toLocaleString('fr-FR')} FCFA
                   </span>
                 </div>
               </div>

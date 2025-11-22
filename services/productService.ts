@@ -4,7 +4,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 1,
     name: "Velocity Runner X",
-    price: 149.99,
+    price: 98500,
     category: Category.SPORT,
     image: "https://picsum.photos/seed/shoe1/800/800",
     description: "Chaussure de running haute performance pour la vitesse.",
@@ -15,7 +15,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 2,
     name: "Urban Legend Low",
-    price: 119.50,
+    price: 78500,
     category: Category.CASUAL,
     image: "https://picsum.photos/seed/shoe2/800/800",
     description: "Le style streetwear classique rencontre le confort moderne.",
@@ -25,7 +25,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 3,
     name: "Executive Oxford",
-    price: 249.00,
+    price: 163000,
     category: Category.FORMAL,
     image: "https://picsum.photos/seed/shoe3/800/800",
     description: "Richelieu en cuir fait main pour le professionnel moderne.",
@@ -35,7 +35,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 4,
     name: "Court Master Pro",
-    price: 129.99,
+    price: 85000,
     category: Category.SPORT,
     image: "https://picsum.photos/seed/shoe4/800/800",
     description: "Domination sur le terrain avec une adhérence supérieure.",
@@ -44,7 +44,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 5,
     name: "Weekend Loafer",
-    price: 89.99,
+    price: 59000,
     category: Category.CASUAL,
     image: "https://picsum.photos/seed/shoe5/800/800",
     description: "Confort à enfiler pour les journées détente.",
@@ -54,7 +54,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 6,
     name: "Midnight Derby",
-    price: 189.50,
+    price: 124000,
     category: Category.FORMAL,
     image: "https://picsum.photos/seed/shoe6/800/800",
     description: "Derby élégant en cuir noir pour les soirées.",
@@ -63,7 +63,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 7,
     name: "Trail Blazer GTX",
-    price: 169.99,
+    price: 111500,
     category: Category.SPORT,
     image: "https://picsum.photos/seed/shoe7/800/800",
     description: "Chaussure tout-terrain robuste pour l'exploration.",
@@ -73,7 +73,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 8,
     name: "Retro High 85",
-    price: 199.00,
+    price: 130500,
     category: Category.CASUAL,
     image: "https://picsum.photos/seed/shoe8/800/800",
     description: "Basket montante d'inspiration vintage.",
@@ -83,7 +83,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 9,
     name: "Monk Strap Elite",
-    price: 215.00,
+    price: 141000,
     category: Category.FORMAL,
     image: "https://picsum.photos/seed/shoe9/800/800",
     description: "Double boucle pour un look pointu.",
